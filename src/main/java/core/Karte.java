@@ -34,6 +34,10 @@ public class Karte {
     }
 
 
+    public int getDeckid() {
+        return deckid;
+    }
+
     public String getVorderseite() {
         return vorderseite;
     }

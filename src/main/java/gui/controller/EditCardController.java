@@ -63,26 +63,24 @@ public class EditCardController {
     }
 
     /** Wird vom MainController aufgerufen, um initiale Werte zu setzen */
-    public void setCard(Karte card) throws SQLException {
+    public void setCard(Karte card) {
         this.card = card;
 
         frontArea.setText(card.getVorderseite());
         backArea.setText(card.getRueckseite());
 
         levelBox.getSelectionModel().select(RecognitionLevelTranslator.toEnum(card.getLevel()));
-        deckBox.getSelectionModel().select(DeckDAO.findDeck(card.getDeck()));
+        deckBox.getSelectionModel().select(findDeckOfCard(deckBox.getItems(), card));
+    }
 
-        int deckId = card.getId();
-        Deck selectedDeck = null;
-        for (Deck d : deckBox.getItems()) {
-            if (d.getDeckid() == deckId) {
-                selectedDeck = d;
-                break;
+    /** Sucht das Deck, zu dem die Karte gehört (null, wenn es nicht in der Liste ist). */
+    static Deck findDeckOfCard(List<Deck> decks, Karte card) {
+        for (Deck d : decks) {
+            if (d.getDeckid() == card.getDeckid()) {
+                return d;
             }
         }
-        if (selectedDeck != null) {
-            deckBox.getSelectionModel().select(selectedDeck);
-        }
+        return null;
     }
 
     @FXML
