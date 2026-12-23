@@ -355,8 +355,24 @@ public class MainController {
     @FXML
     private void onDeleteCard() throws SQLException {
         Karte selectedCard = cardsTable.getSelectionModel().getSelectedItem();
-        String vorderseite = selectedCard.getVorderseite();
-        CardDAO.deleteCard(vorderseite);
+        if (selectedCard == null) {
+            System.out.println("Keine Karte ausgewählt!");
+            return;
+        }
+
+        ButtonType deleteType = new ButtonType("Löschen", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelType = new ButtonType("Abbrechen", ButtonBar.ButtonData.CANCEL_CLOSE);
+        Alert confirm = darkAlert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Karte löschen");
+        confirm.setHeaderText(null);
+        confirm.setContentText("Soll diese Karte wirklich gelöscht werden?\n\n" + selectedCard.getVorderseite());
+        confirm.getButtonTypes().setAll(deleteType, cancelType);
+
+        if (confirm.showAndWait().orElse(cancelType) != deleteType) {
+            return;
+        }
+
+        CardDAO.deleteCard(selectedCard.getId());
         onRefreshCards();
     }
 

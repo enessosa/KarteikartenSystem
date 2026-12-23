@@ -155,16 +155,16 @@ public class CardDAO {
         }
     }
 
-    public static void deleteCard(String vorderseite) throws SQLException {
+    public static void deleteCard(int cardId) throws SQLException {
 
         String sql = """
                 DELETE FROM cards
-                WHERE vorderseite = ?;
+                WHERE id = ?;
                 """;
 
         try (PreparedStatement ps = DatabaseManager.getConnection().prepareStatement(sql)) {
 
-            ps.setString(1, vorderseite);
+            ps.setInt(1, cardId);
             ps.executeUpdate();
 
         }
